@@ -1,0 +1,49 @@
+# This file is generated, so that Dependabot works the same way across viboko's repos: a change made
+# only here is overwritten.
+#
+# Dependabot proposes a newer version of a dependency once a week. Patch and minor updates come
+# together in one pull request for each block below, and each major update in a pull request of its
+# own. A new version waits 7 days before it's proposed, so that a compromised release has time to be
+# noticed and pulled first. Security updates come whenever they're needed, without the wait, once
+# they're turned on in the repo's settings.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "02:00"
+      timezone: Europe/London
+    cooldown:
+      default-days: 7
+    ignore:
+      # typescript-eslint supports a range of TypeScript versions, so a new major version of
+      # TypeScript waits until it supports it, and is bumped by hand then.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+    groups:
+      # A stylelint config pins stylelint's major version as a peer dependency, so the two have to
+      # move together or `npm ci` fails.
+      stylelint:
+        patterns: [stylelint, "stylelint-*"]
+      # Every other patch and minor update, in one pull request.
+      patch-and-minor:
+        patterns: ["*"]
+        update-types: [patch, minor]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "02:00"
+      timezone: Europe/London
+    cooldown:
+      default-days: 7
+    groups:
+      # Patch and minor updates, in one pull request.
+      patch-and-minor:
+        patterns: ["*"]
+        update-types: [patch, minor]
